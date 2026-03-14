@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Sync README on tools.py save",
+  "description": "When tools.py is saved, automatically updates README.md to reflect the current list of available tools.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "tools.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "El archivo tools.py fue modificado. Lee tools.py, extrae todas las herramientas (@tool) con su nombre y descripción (del docstring), y actualiza la sección \"## Herramientas disponibles\" en README.md. Si la sección no existe, agrégala al final. Mantén el resto del README intacto."
+  }
+}

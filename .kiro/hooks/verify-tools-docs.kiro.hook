@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Verificar Documentación en tools.py",
+  "description": "Al guardar tools.py, verifica que cada función @tool tenga docstring, type hints en parámetros y tipo de retorno. Muestra advertencias claras si falta algo.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "tools.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Se acaba de guardar tools.py. Analiza cada función decorada con @tool y verifica que cumpla con los siguientes requisitos:\n1. Docstring con descripción clara de qué hace la función\n2. Type hints en TODOS los parámetros\n3. Type hint en el valor de retorno\n\nSi alguna función no cumple alguno de estos requisitos, muestra una advertencia con este formato:\n⚠️ ADVERTENCIA: La función `nombre_funcion` necesita corrección:\n  - [lo que falta]\n\nSi todo está correcto, confirma con: ✅ Todas las herramientas tienen documentación completa."
+  },
+  "workspaceFolderName": "examen aws",
+  "shortName": "verify-tools-docs"
+}

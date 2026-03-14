@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Verificar Documentación de Herramientas",
+  "description": "Al guardar un archivo .py, verifica que todas las funciones decoradas con @tool tengan docstring completo, type hints en todos los parámetros y valor de retorno.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Se acaba de guardar un archivo Python. Revisa todas las funciones decoradas con @tool en el archivo y verifica que cada una tenga: 1) docstring descriptivo, 2) type hints en todos los parámetros, 3) type hint en el valor de retorno. Si falta algo, corrígelo automáticamente en el archivo."
+  },
+  "workspaceFolderName": "examen aws",
+  "shortName": "verify-tool-docs"
+}
